@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consumo de API</title>
+    <meta
+      name="description"
+      content="Página de estudo que pede dados a uma API pública e usa o JSON na tela."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8431f'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="miolo">
+        <p class="selo">Laboratório · JSONPlaceholder</p>
+        <h1>Consumo de API</h1>
+        <p class="lead">
+          O navegador pede um JSON, guarda os campos e usa cada um nesta tela.
+          O primeiro pedido traz as pessoas. O segundo usa o id de quem você escolher.
+        </p>
+        <ol class="passos">
+          <li><b>1</b> Pedido HTTP</li>
+          <li><b>2</b> JSON</li>
+          <li><b>3</b> Uso na tela</li>
+        </ol>
+      </div>
+    </header>
+
+    <main class="miolo pagina">
+      <p id="pedido" class="pedido" data-fase="espera"></p>
+
+      <div class="layout">
+        <section aria-labelledby="titulo-pessoas">
+          <div class="barra">
+            <h2 id="titulo-pessoas">Pessoas</h2>
+            <label class="busca">
+              Buscar
+              <input
+                id="busca"
+                type="search"
+                placeholder="Nome, e-mail ou cidade"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+          <p class="dica">A busca filtra os dados que já estão na página. Ela não faz outro pedido.</p>
+          <p id="status" class="status" role="status"></p>
+          <ul id="lista" class="lista">
+            <li class="aviso">Buscando pessoas na API…</li>
+          </ul>
+        </section>
+
+        <aside id="detalhe" class="detalhe" aria-label="Detalhe da pessoa"></aside>
+      </div>
+
+      <footer class="rodape">
+        Fonte de teste: jsonplaceholder.typicode.com. Os dados são fictícios e não passam por um servidor deste projeto.
+      </footer>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

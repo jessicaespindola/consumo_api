@@ -1,0 +1,537 @@
+:root {
+  color-scheme: light;
+  --paper: #efeae1;
+  --card: #fbf8f3;
+  --ink: #221e1a;
+  --muted: #6f675e;
+  --line: #ddd4c6;
+  --accent: #b8431f;
+  --accent-ink: #8c3014;
+  --accent-soft: #f8e6dc;
+  --shadow: 0 16px 40px rgba(60, 42, 24, 0.08);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Outfit", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  border-top: 4px solid var(--accent);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 420px at 8% -12%, #f7f1e6 0%, transparent 58%),
+    var(--paper);
+}
+
+h1,
+h2,
+.cartao-texto strong {
+  font-family: var(--serif);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  margin: 0.25rem 0 0.55rem;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  line-height: 0.95;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.15;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+code {
+  font-family: var(--mono);
+}
+
+.miolo {
+  width: min(1080px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.topo {
+  padding: 2.4rem 0 1.2rem;
+}
+
+.selo {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.lead {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.passos b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #f6efe6;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.pagina {
+  padding-bottom: 3rem;
+}
+
+.pedido {
+  min-height: 4.4rem;
+  margin: 0 0 1.15rem;
+  padding: 0.8rem 1rem 0.9rem;
+  border-radius: 14px;
+  background: #2a241f;
+  color: #f6efe6;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.pedido::before {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pedido[data-fase="espera"]::before {
+  content: "Pedido";
+  color: #e7a18a;
+}
+
+.pedido[data-fase="ok"]::before {
+  content: "Resposta";
+  color: #b7d7c4;
+}
+
+.pedido[data-fase="erro"]::before {
+  content: "Falha";
+  color: #f0b4a8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.busca {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.busca input {
+  width: min(280px, 100%);
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.busca input:focus-visible,
+.cartao:focus-visible,
+.botao:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dica,
+.status,
+.muted,
+.usuario {
+  color: var(--muted);
+}
+
+.dica {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.lista,
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.cartao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cartao:hover {
+  border-color: #c9bba8;
+}
+
+.cartao.ativo,
+.cartao.ativo:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.indice,
+.post-id {
+  font-family: var(--mono);
+  color: var(--accent-ink);
+}
+
+.indice {
+  padding-top: 0.28rem;
+  font-size: 0.78rem;
+}
+
+.cartao-texto {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.cartao-texto strong {
+  font-size: 1.18rem;
+}
+
+.cartao-texto span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.esqueleto {
+  height: 84px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #e7dfd2 25%, #f7f2ea 40%, #e7dfd2 63%);
+  background-size: 400% 100%;
+  animation: brilho 1.15s ease infinite;
+}
+
+@keyframes brilho {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.aviso,
+.erro-box,
+.ficha-card,
+.vazio-card {
+  border-radius: 18px;
+}
+
+.aviso,
+.erro-box {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.aviso strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.aviso p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.erro-box p,
+.falha {
+  margin: 0 0 0.8rem;
+}
+
+.falha {
+  color: var(--accent-ink);
+}
+
+.botao {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detalhe {
+  position: sticky;
+  top: 1rem;
+}
+
+.ficha-card,
+.vazio-card {
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.ficha-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.vazio-card {
+  border: 1px dashed #cbbfae;
+  background: rgba(255, 252, 247, 0.72);
+}
+
+.vazio-card h2 {
+  margin: 0.35rem 0 0.4rem;
+}
+
+.vazio-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.usuario {
+  margin: 0.2rem 0 0;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+.ficha span {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ficha strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ficha .largo {
+  grid-column: 1 / -1;
+}
+
+.frase {
+  margin: 0 0 1rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.pista {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.exemplo {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 7px;
+  background: #2a241f;
+  color: #f6efe6;
+  font-size: 0.82rem;
+}
+
+.carregando::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.secao-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.secao-titulo h3,
+.posts h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.secao-titulo span,
+.post-id {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.posts {
+  display: grid;
+  gap: 0.85rem;
+  max-height: min(420px, 46vh);
+  margin-top: 0.7rem;
+  overflow: auto;
+}
+
+.posts li {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.posts h4 {
+  margin: 0.15rem 0 0.3rem;
+}
+
+.posts p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.json {
+  margin-top: 1rem;
+}
+
+.json summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+}
+
+.json pre {
+  max-height: 240px;
+  margin: 0.7rem 0 0;
+  padding: 0.85rem;
+  overflow: auto;
+  border-radius: 12px;
+  background: #2a241f;
+  color: #f6efe6;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.rodape {
+  margin-top: 1.8rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .topo {
+    padding-top: 1.5rem;
+  }
+
+  .passos {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detalhe {
+    position: static;
+  }
+
+  .busca,
+  .busca input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}
